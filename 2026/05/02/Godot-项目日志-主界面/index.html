@@ -28,7 +28,7 @@
 <meta property="og:description" content="前言我希望达成的效果是： 侧边抽屉 + 中心聚焦轮播菜单 也就是一个 随状态切换的多节点同步Tween动画 屏幕最左侧有一个按钮，按下后会从左边出现一个竖着的循环轮播按钮菜单，同时整个主场景也会像右边移动，在这个菜单里，有通向各个页面的自制按钮，当自制按钮没有处在中间时，颜色变暗，且保持闲置状态不动，当处在中间时，按钮获得一个白色虚框表示获得焦点，且开始播放按钮的动画 结构 参考结构：   Mai">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-05-02T06:41:50.000Z">
-<meta property="article:modified_time" content="2026-05-08T07:17:44.157Z">
+<meta property="article:modified_time" content="2026-10-02T11:59:15.130Z">
 <meta property="article:author" content="小沐">
 <meta property="article:tag" content="博客">
 <meta property="article:tag" content="笔记">
@@ -145,13 +145,13 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">29</span>
+          <span class="site-state-item-count">39</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">15</span>
+        <span class="site-state-item-count">20</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
@@ -219,7 +219,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-05-08 15:17:44" itemprop="dateModified" datetime="2026-05-08T15:17:44+08:00">2026-05-08</time>
+      <time title="修改时间：2026-10-02 19:59:15" itemprop="dateModified" datetime="2026-10-02T19:59:15+08:00">2026-10-02</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -287,6 +287,60 @@
 </tr>
 </tbody></table>
 </blockquote>
+<h1 id="场景图层"><a href="#场景图层" class="headerlink" title="场景图层"></a>场景图层</h1><table>
+<thead>
+<tr>
+<th align="center">层级</th>
+<th align="center">对象</th>
+<th align="center">真实layer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">0</td>
+<td align="center">背景</td>
+<td align="center">-20</td>
+</tr>
+<tr>
+<td align="center">1</td>
+<td align="center">窗户后阴影</td>
+<td align="center">-10</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center">窗户后player实例</td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="center">门后阴影</td>
+<td align="center">10</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="center">地面</td>
+<td align="center">20</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td align="center">右门框</td>
+<td align="center">30</td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td align="center">门后布娃娃实例</td>
+<td align="center">40</td>
+</tr>
+<tr>
+<td align="center">7</td>
+<td align="center">店铺主体</td>
+<td align="center">50</td>
+</tr>
+<tr>
+<td align="center">8</td>
+<td align="center">特效</td>
+<td align="center">60</td>
+</tr>
+</tbody></table>
 <h3 id="关于左菜单抽屉"><a href="#关于左菜单抽屉" class="headerlink" title="关于左菜单抽屉"></a>关于左菜单抽屉</h3><p>使用 tween 动画可以让左侧菜单平滑的划出，可以让主场景平滑的右移</p>
 <ul>
 <li>结构</li>

@@ -20,15 +20,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","categories":true,"tags":true,"width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":true,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="前言 是的，我将尝试把这个项目作为我的毕设  项目名称     -    深渊武库">
+    <meta name="description" content="前言 是的，这个项目是我的毕设">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Godot - 毕设项目文档">
 <meta property="og:url" content="http://example.com/2026/03/19/Godot-%E6%AF%95%E8%AE%BE%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3/index.html">
 <meta property="og:site_name" content="小沐的博客">
-<meta property="og:description" content="前言 是的，我将尝试把这个项目作为我的毕设  项目名称     -    深渊武库">
+<meta property="og:description" content="前言 是的，这个项目是我的毕设">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-03-19T15:37:49.000Z">
-<meta property="article:modified_time" content="2026-05-08T04:23:00.996Z">
+<meta property="article:modified_time" content="2026-08-27T14:11:27.165Z">
 <meta property="article:author" content="小沐">
 <meta property="article:tag" content="博客">
 <meta property="article:tag" content="笔记">
@@ -145,13 +145,13 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">29</span>
+          <span class="site-state-item-count">39</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">15</span>
+        <span class="site-state-item-count">20</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
@@ -219,7 +219,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-05-08 12:23:00" itemprop="dateModified" datetime="2026-05-08T12:23:00+08:00">2026-05-08</time>
+      <time title="修改时间：2026-08-27 22:11:27" itemprop="dateModified" datetime="2026-08-27T22:11:27+08:00">2026-08-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -245,243 +245,505 @@
     
     
     <div class="post-body" itemprop="articleBody"><h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><ul>
-<li>是的，我将尝试把这个项目作为我的毕设</li>
+<li>是的，这个项目是我的毕设</li>
 </ul>
-<h1 id="项目名称-深渊武库"><a href="#项目名称-深渊武库" class="headerlink" title="项目名称     -    深渊武库"></a>项目名称     -    <em>深渊武库</em></h1><span id="more"></span>
-
-<h1 id="核心玩法"><a href="#核心玩法" class="headerlink" title="核心玩法"></a>核心玩法</h1><blockquote>
-<p>这是一个 养成 刷武器 的游戏，玩家根据等级进入各种副本中刷取武器，并解锁之后的副本</p>
-</blockquote>
-<h2 id="1-玩家系统"><a href="#1-玩家系统" class="headerlink" title="1.玩家系统"></a>1.玩家系统</h2><h3 id="1-属性"><a href="#1-属性" class="headerlink" title="1.属性"></a>1.属性</h3><ul>
-<li>基本属性：</li>
-</ul>
-<blockquote>
-<p>攻击力</p>
-<p>最终增伤比</p>
-<p>生命值</p>
-<p>最终免伤比</p>
-<p>攻速</p>
-<p>暴击率</p>
-<p>暴击伤害</p>
-<p>追击率</p>
-<p>追击伤害</p>
-<p>吸血率</p>
-<p>破甲率</p>
-<p>闪避率</p>
-<p>移动速度</p>
-<p>生命恢复</p>
-</blockquote>
-<h3 id="2-等级"><a href="#2-等级" class="headerlink" title="2.等级"></a>2.等级</h3><blockquote>
-<p>每升一级获得一点 <strong>升级点数</strong> ，可投入到 <strong>天赋</strong> 中</p>
-<p>每升一级 <strong>攻击力</strong> + 1，<strong>生命值</strong> + 1</p>
-<p>1级玩家属性，攻击力：1，生命值：1，是的碰一下就死</p>
-</blockquote>
-<ul>
-<li><p>1 - 10 </p>
-</li>
-<li><p>11 - 20 </p>
-</li>
-<li><p>21 - 30  </p>
-</li>
-<li><p>31 - 40  </p>
-</li>
-<li><p>41 - 50  </p>
-</li>
-<li><p>51 - 60  </p>
-</li>
-<li><p>61 - 70  </p>
-</li>
-<li><p>71 - 80  </p>
-</li>
-<li><p>81 - 90  </p>
-</li>
-<li><p>91 - 100  </p>
-</li>
-<li><p>101 - 110  </p>
-</li>
-<li><p>111 - 120  </p>
-</li>
-<li><p>121 - 130  </p>
-</li>
-<li><p>131 - 140  </p>
-</li>
-<li><p>141 - 150  </p>
-</li>
-<li><p>151 - 160  </p>
-</li>
-<li><p>161 - 170  </p>
-</li>
-<li><p>171 - 180  </p>
-</li>
-<li><p>181 - 190  </p>
-</li>
-<li><p>191 - 200</p>
-</li>
-</ul>
-<h3 id="3-天赋系统"><a href="#3-天赋系统" class="headerlink" title="3.天赋系统"></a>3.天赋系统</h3><ul>
-<li>天赋系统的设计应该跟随流派，不同流派可以走不同的天赋，而初始应该分为生命值和体力值，后续进行分叉</li>
-<li>根节点：攻击力 + 1，生命值 + 1</li>
-</ul>
-<h2 id="2-武器与装备系统"><a href="#2-武器与装备系统" class="headerlink" title="2.武器与装备系统"></a>2.武器与装备系统</h2><h3 id="1-武器"><a href="#1-武器" class="headerlink" title="1.武器"></a>1.武器</h3><ul>
-<li><p><strong>武器等级</strong> 跟随玩家等级，当玩家等级变高时可以通过 <strong>锻造大厅</strong> - <strong>锻造</strong> 消耗 <strong>深渊黄石</strong> 升级武器</p>
-</li>
-<li><p><strong>武器品质</strong> 普通、稀有、史诗、传说、神话、神话+，武器表中拥有品质，如果<br>普通：1  稀有：2  史诗：3  传说：4  神话：5  神话+：6</p>
-</li>
-<li><p>**武器词缀 ** 总共拥有四条词缀，拥有 <strong>武器词缀刷新系统</strong> ，刷新一条词缀消耗 <strong>10 深渊蓝石</strong>，刷到满意词缀可固定，可以消耗 <strong>100 深渊蓝石</strong> 设置 <strong>武器词缀类型偏好</strong> 当玩家设置偏好后 每次刷新将有 <strong>50%</strong> 的概率刷出偏好类型</p>
-</li>
-<li><p><strong>武器类型分类</strong> 当某一武器同时拥有两种类型时，他会获得两种类型分类</p>
-<ul>
-<li><strong>近战</strong></li>
-<li><strong>远程</strong></li>
-<li><strong>召唤</strong></li>
-<li><strong>工程</strong></li>
-<li><strong>深渊（？）</strong></li>
-</ul>
-</li>
-<li><p><strong>武器特殊效果</strong></p>
-<ul>
-<li>看武器描述</li>
-</ul>
-</li>
-<li><p><strong>武器流派分类</strong> 武器流派不会给玩家显示，但是会影响到武器词缀刷新，比如暴击流武器的初始词缀必定带一条暴击词缀</p>
-<blockquote>
-<p>暴击</p>
-<p>追击</p>
-<p>吸血</p>
-<p>自伤</p>
-<p>叠盾</p>
-<p>血牛</p>
-<p>反伤</p>
-<p>持续伤害</p>
-<p>单召唤物</p>
-<p>群召唤物</p>
-</blockquote>
-</li>
-</ul>
-<h3 id="2-装备"><a href="#2-装备" class="headerlink" title="2.装备"></a>2.装备</h3><ul>
-<li><strong>装备位置</strong></li>
-</ul>
-<blockquote>
-<p>头盔</p>
-<p>衣服</p>
-<p>鞋子</p>
-<p>项链 200级解锁</p>
-<p>戒指 200级解锁</p>
-</blockquote>
-<ul>
-<li><strong>装备等级</strong><ul>
-<li>跟随玩家等级</li>
-</ul>
-</li>
-<li><strong>装备词缀</strong><ul>
-<li>每件装备拥有 2 条词缀</li>
-</ul>
-</li>
-<li><strong>特殊效果</strong><ul>
-<li>看装备描述</li>
-</ul>
-</li>
-<li><strong>套装效果</strong><ul>
-<li>套装</li>
-</ul>
-</li>
-</ul>
-<h3 id="3-词缀"><a href="#3-词缀" class="headerlink" title="3.词缀"></a>3.词缀</h3><ul>
-<li><p><strong>词缀类型</strong> 分为攻击类词缀，生命类词缀，技巧类词缀，随机类词缀，其中随机类词缀将包含前三种词缀</p>
-</li>
-<li><p><strong>词缀品质</strong> 分为普通词缀、稀有词缀和高级词缀</p>
-<blockquote>
-<p>普通词缀 common：消耗 <strong>深渊蓝石</strong></p>
-<p>稀有词缀 rare：同普通词缀，有些许限制</p>
-<p>史诗词缀 epic：消耗 <strong>深渊圣蓝石</strong></p>
-</blockquote>
-</li>
-<li><p><strong>词缀汇总表</strong>（ 增粗 + 斜体 为高级词缀，加粗 为稀有词缀）</p>
-</li>
-</ul>
-<blockquote>
-<h4 id="1-攻击类词缀"><a href="#1-攻击类词缀" class="headerlink" title="1.攻击类词缀"></a>1.<strong>攻击类词缀</strong></h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"># base_attack_power			基础攻击力</span><br><span class="line">&gt;# attack_percentage			攻击百分比</span><br><span class="line"># attack_speed_percentage	攻速百分比</span><br><span class="line">&gt;# critical_chance			暴击率</span><br><span class="line"># critical_damage			暴击伤害</span><br><span class="line">&gt;# follow_up_chance			追击率</span><br><span class="line"># follow_up_damage			追击伤害</span><br></pre></td></tr></table></figure>
+<span id="more"></span>
 
 
 
-<h4 id="2-生命类词缀"><a href="#2-生命类词缀" class="headerlink" title="2.生命类词缀"></a>2.生命类词缀</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">&gt;# base_health			基础生命值</span><br><span class="line"># health_percentage		生命百分比</span><br><span class="line">&gt;# base_defense			基础防御值</span><br><span class="line"># defense_percentage	防御百分比</span><br><span class="line">&gt;# life_steal_chance		生命窃取率</span><br><span class="line"># life_steal_bonus		生命窃取百分比</span><br><span class="line">&gt;# health_regeneration	生命恢复</span><br></pre></td></tr></table></figure>
-
+<h1 id="项目名称-深渊武库"><a href="#项目名称-深渊武库" class="headerlink" title="项目名称     -    深渊武库"></a><del>项目名称     -    <em>深渊武库</em></del></h1><h1 id="核心玩法"><a href="#核心玩法" class="headerlink" title="核心玩法"></a><del>核心玩法</del></h1><blockquote>
+<p><del>这是一个 养成 刷武器 的游戏，玩家根据等级进入各种副本中刷取武器，并解锁之后的副本</del></p>
 </blockquote>
-<h3 id="4-锻造大厅"><a href="#4-锻造大厅" class="headerlink" title="4.锻造大厅"></a>4.锻造大厅</h3><ul>
-<li><p><strong>锻造</strong> 消耗 <strong>深渊黄石</strong> 提升武器和装备<strong>等级</strong></p>
+<h2 id="1-玩家系统"><a href="#1-玩家系统" class="headerlink" title="1.玩家系统"></a><del>1.玩家系统</del></h2><h3 id="1-属性"><a href="#1-属性" class="headerlink" title="1.属性"></a><del>1.属性</del></h3><ul>
+<li><del>基本属性：</del></li>
+</ul>
+<blockquote>
+<p><del>攻击力</del></p>
+<p><del>最终增伤比</del></p>
+<p><del>生命值</del></p>
+<p><del>最终免伤比</del></p>
+<p><del>攻速</del></p>
+<p><del>暴击率</del></p>
+<p><del>暴击伤害</del></p>
+<p><del>追击率</del></p>
+<p><del>追击伤害</del></p>
+<p><del>吸血率</del></p>
+<p><del>破甲率</del></p>
+<p><del>闪避率</del></p>
+<p><del>移动速度</del></p>
+<p><del>生命恢复</del></p>
+</blockquote>
+<h3 id="2-等级"><a href="#2-等级" class="headerlink" title="2.等级"></a><del>2.等级</del></h3><blockquote>
+<p><del>每升一级获得一点 <strong>升级点数</strong> ，可投入到 <strong>天赋</strong> 中</del></p>
+<p><del>每升一级 <strong>攻击力</strong> + 1，<strong>生命值</strong> + 1</del></p>
+<p><del>1级玩家属性，攻击力：1，生命值：1，是的碰一下就死</del></p>
+</blockquote>
+<ul>
+<li><p><del>1 - 10</del> </p>
 </li>
-<li><p><strong>重铸</strong> 消耗 <strong>深渊蓝石</strong> 和 <strong>深渊圣蓝石</strong> 刷新武器和装备<strong>词缀</strong></p>
+<li><p><del>11 - 20</del> </p>
 </li>
-<li><p><strong>融合</strong> 消耗 <strong>深渊圣黄石</strong> 融合两把武器，失败返回两把武器，成功则返回新武器</p>
+<li><p><del>21 - 30</del>  </p>
+</li>
+<li><p><del>31 - 40</del>  </p>
+</li>
+<li><p><del>41 - 50</del>  </p>
+</li>
+<li><p><del>51 - 60</del>  </p>
+</li>
+<li><p><del>61 - 70</del>  </p>
+</li>
+<li><p><del>71 - 80</del>  </p>
+</li>
+<li><p><del>81 - 90</del>  </p>
+</li>
+<li><p><del>91 - 100</del>  </p>
+</li>
+<li><p><del>101 - 110</del>  </p>
+</li>
+<li><p><del>111 - 120</del>  </p>
+</li>
+<li><p><del>121 - 130</del>  </p>
+</li>
+<li><p><del>131 - 140</del>  </p>
+</li>
+<li><p><del>141 - 150</del>  </p>
+</li>
+<li><p><del>151 - 160</del>  </p>
+</li>
+<li><p><del>161 - 170</del>  </p>
+</li>
+<li><p><del>171 - 180</del>  </p>
+</li>
+<li><p><del>181 - 190</del>  </p>
+</li>
+<li><p><del>191 - 200</del></p>
 </li>
 </ul>
-<h2 id="3-场景"><a href="#3-场景" class="headerlink" title="3.场景"></a>3.场景</h2><h3 id="1-成就"><a href="#1-成就" class="headerlink" title="1.成就"></a>1.成就</h3><p>实现思路：通过信号告知系统，在告知系统后信号断连</p>
+<h3 id="3-天赋系统"><a href="#3-天赋系统" class="headerlink" title="3.天赋系统"></a><del>3.天赋系统</del></h3><ul>
+<li><del>天赋系统的设计应该跟随流派，不同流派可以走不同的天赋，而初始应该分为生命值和体力值，后续进行分叉</del></li>
+<li><del>根节点：攻击力 + 1，生命值 + 1</del></li>
+</ul>
+<h2 id="2-武器与装备系统"><a href="#2-武器与装备系统" class="headerlink" title="2.武器与装备系统"></a><del>2.武器与装备系统</del></h2><h3 id="1-武器"><a href="#1-武器" class="headerlink" title="1.武器"></a><del>1.武器</del></h3><ul>
+<li><p><del><strong>武器等级</strong> 跟随玩家等级，当玩家等级变高时可以通过 <strong>锻造大厅</strong> - <strong>锻造</strong> 消耗 <strong>深渊黄石</strong> 升级武器</del></p>
+</li>
+<li><p><del><strong>武器品质</strong> 普通、稀有、史诗、传说、神话、神话+，武器表中拥有品质，如果</del><br><del>普通：1  稀有：2  史诗：3  传说：4  神话：5  神话+：6</del></p>
+</li>
+<li><p><del>**武器词缀 ** 总共拥有四条词缀，拥有 <strong>武器词缀刷新系统</strong> ，刷新一条词缀消耗 <strong>10 深渊蓝石</strong>，刷到满意词缀可固定，可以消耗 <strong>100 深渊蓝石</strong> 设置 <strong>武器词缀类型偏好</strong> 当玩家设置偏好后 每次刷新将有 <strong>50%</strong> 的概率刷出偏好类型</del></p>
+</li>
+<li><p><del><strong>武器类型分类</strong> 当某一武器同时拥有两种类型时，他会获得两种类型分类</del></p>
 <ul>
-<li>普通类</li>
+<li><del><strong>近战</strong></del></li>
+<li><del><strong>远程</strong></del></li>
+<li><del><strong>召唤</strong></del></li>
+<li><del><strong>工程</strong></del></li>
+<li><del><strong>深渊（？）</strong></del></li>
+</ul>
+</li>
+<li><p><del><strong>武器特殊效果</strong></del></p>
+<ul>
+<li><del>看武器描述</del></li>
+</ul>
+</li>
+<li><p><del><strong>武器流派分类</strong> 武器流派不会给玩家显示，但是会影响到武器词缀刷新，比如暴击流武器的初始词缀必定带一条暴击词缀</del></p>
+<blockquote>
+<p><del>暴击</del></p>
+<p><del>追击</del></p>
+<p><del>吸血</del></p>
+<p><del>自伤</del></p>
+<p><del>叠盾</del></p>
+<p><del>血牛</del></p>
+<p><del>反伤</del></p>
+<p><del>持续伤害</del></p>
+<p><del>单召唤物</del></p>
+<p><del>群召唤物</del></p>
+</blockquote>
+</li>
+</ul>
+<h3 id="2-装备"><a href="#2-装备" class="headerlink" title="2.装备"></a><del>2.装备</del></h3><ul>
+<li><del><strong>装备位置</strong></del></li>
+</ul>
+<blockquote>
+<p><del>头盔</del></p>
+<p><del>衣服</del></p>
+<p><del>鞋子</del></p>
+<p><del>项链 200级解锁</del></p>
+<p><del>戒指 200级解锁</del></p>
+</blockquote>
+<ul>
+<li><del><strong>装备等级</strong></del><ul>
+<li><del>跟随玩家等级</del></li>
+</ul>
+</li>
+<li><del><strong>装备词缀</strong></del><ul>
+<li><del>每件装备拥有 2 条词缀</del></li>
+</ul>
+</li>
+<li><del><strong>特殊效果</strong></del><ul>
+<li><del>看装备描述</del></li>
+</ul>
+</li>
+<li><del><strong>套装效果</strong></del><ul>
+<li><del>套装</del></li>
+</ul>
+</li>
+</ul>
+<h3 id="3-词缀"><a href="#3-词缀" class="headerlink" title="3.词缀"></a><del>3.词缀</del></h3><ul>
+<li><p><del><strong>词缀类型</strong> 分为攻击类词缀，生命类词缀，技巧类词缀，随机类词缀，其中随机类词缀将包含前三种词缀</del></p>
+</li>
+<li><p><del><strong>词缀品质</strong> 分为普通词缀、稀有词缀和高级词缀</del></p>
+<blockquote>
+<p><del>普通词缀 common：消耗 <strong>深渊蓝石</strong></del></p>
+<p><del>稀有词缀 rare：同普通词缀，有些许限制</del></p>
+<p><del>史诗词缀 epic：消耗 <strong>深渊圣蓝石</strong></del></p>
+</blockquote>
+</li>
+<li><p><del><strong>词缀汇总表</strong>（ 增粗 + 斜体 为高级词缀，加粗 为稀有词缀）</del></p>
+</li>
+</ul>
+<blockquote>
+<h4 id="1-攻击类词缀"><a href="#1-攻击类词缀" class="headerlink" title="1.攻击类词缀"></a><del>1.<strong>攻击类词缀</strong></del></h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"># base_attack_power			基础攻击力</span><br><span class="line">&gt;# attack_percentage			攻击百分比</span><br><span class="line"># attack_speed_percentage	攻速百分比</span><br><span class="line">&gt;# critical_chance			暴击率</span><br><span class="line"># critical_damage			暴击伤害</span><br><span class="line">&gt;# follow_up_chance			追击率</span><br><span class="line"># follow_up_damage			追击伤害</span><br></pre></td></tr></table></figure>
+
+
+
+<h4 id="2-生命类词缀"><a href="#2-生命类词缀" class="headerlink" title="2.生命类词缀"></a><del>2.生命类词缀</del></h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">&gt;# base_health			基础生命值</span><br><span class="line"># health_percentage		生命百分比</span><br><span class="line">&gt;# base_defense			基础防御值</span><br><span class="line"># defense_percentage	防御百分比</span><br><span class="line">&gt;# life_steal_chance		生命窃取率</span><br><span class="line"># life_steal_bonus		生命窃取百分比</span><br><span class="line">&gt;# health_regeneration	生命恢复</span><br></pre></td></tr></table></figure>
+
+</blockquote>
+<h3 id="4-锻造大厅"><a href="#4-锻造大厅" class="headerlink" title="4.锻造大厅"></a><del>4.锻造大厅</del></h3><ul>
+<li><p><del><strong>锻造</strong> 消耗 <strong>深渊黄石</strong> 提升武器和装备<strong>等级</strong></del></p>
+</li>
+<li><p><del><strong>重铸</strong> 消耗 <strong>深渊蓝石</strong> 和 <strong>深渊圣蓝石</strong> 刷新武器和装备<strong>词缀</strong></del></p>
+</li>
+<li><p><del><strong>融合</strong> 消耗 <strong>深渊圣黄石</strong> 融合两把武器，失败返回两把武器，成功则返回新武器</del></p>
+</li>
+</ul>
+<h2 id="3-场景"><a href="#3-场景" class="headerlink" title="3.场景"></a><del>3.场景</del></h2><h3 id="1-成就"><a href="#1-成就" class="headerlink" title="1.成就"></a><del>1.成就</del></h3><p><del>实现思路：通过信号告知系统，在告知系统后信号断连</del></p>
+<ul>
+<li><del>普通类</del></li>
 </ul>
 <blockquote>
 <ol>
-<li>见血 - 造成 10 伤害</li>
-<li>屠戮 - 造成 1000 伤害</li>
-<li>弱者恒弱 - 造成 100000 伤害</li>
-<li>强者恒强 - 造成  10000000 名敌人</li>
-<li>恢复 - 回复 10 生命</li>
-<li>治疗 - 回复 1000 生命</li>
-<li>不朽之血 - 回复 100000 生命</li>
-<li>生命之泉 - 回复 10000000 生命</li>
+<li><del>见血 - 造成 10 伤害</del></li>
+<li><del>屠戮 - 造成 1000 伤害</del></li>
+<li><del>弱者恒弱 - 造成 100000 伤害</del></li>
+<li><del>强者恒强 - 造成  10000000 名敌人</del></li>
+<li><del>恢复 - 回复 10 生命</del></li>
+<li><del>治疗 - 回复 1000 生命</del></li>
+<li><del>不朽之血 - 回复 100000 生命</del></li>
+<li><del>生命之泉 - 回复 10000000 生命</del></li>
 <li></li>
 </ol>
 </blockquote>
 <ul>
-<li>隐藏类</li>
+<li><del>隐藏类</del></li>
 </ul>
 <blockquote>
-<p><strong>走出新手村</strong> - 等级到达200级</p>
-<p><strong>结束了…吗？</strong> - 使用 蓝宝石斧子 或 蓝宝石宝剑 或蓝宝石镐子 击杀黑龙</p>
-<p><strong>一见钟情</strong> - 升级一把武器从 1级 - 200级</p>
-<p><strong>无限轮回</strong> - 点击开始后退出，再次进入相同关卡，再次退出</p>
-<p><strong>我不信邪</strong> - 融合相同的两把武器三次以上</p>
+<p><del><strong>走出新手村</strong> - 等级到达200级</del></p>
+<p><del><strong>结束了…吗？</strong> - 使用 蓝宝石斧子 或 蓝宝石宝剑 或蓝宝石镐子 击杀黑龙</del></p>
+<p><del><strong>一见钟情</strong> - 升级一把武器从 1级 - 200级</del></p>
+<p><del><strong>无限轮回</strong> - 点击开始后退出，再次进入相同关卡，再次退出</del></p>
+<p><del><strong>我不信邪</strong> - 融合相同的两把武器三次以上</del></p>
 </blockquote>
-<h3 id="2-天赋树"><a href="#2-天赋树" class="headerlink" title="2.天赋树"></a>2.天赋树</h3><h3 id="3-锻造大厅"><a href="#3-锻造大厅" class="headerlink" title="3.锻造大厅"></a>3.锻造大厅</h3><h3 id="4-背包"><a href="#4-背包" class="headerlink" title="4.背包"></a>4.背包</h3><p>人们常常因为有限的背包空间而感到苦恼，但有一位兽人并不这么想，俺寻思：“背包用来装东西，再用一个背包来装背包，再用一个背包来装装背包的背包，什么时候位置不够了就再用一个背包…”，顺带一提，这背包挺喜欢亮晶晶的东西的</p>
-<h3 id="5-通用商店"><a href="#5-通用商店" class="headerlink" title="5.通用商店"></a>5.通用商店</h3><p>售卖各类宝石，看广告在这里</p>
-<h3 id="6-武器贩子"><a href="#6-武器贩子" class="headerlink" title="6.武器贩子"></a>6.武器贩子</h3><p>回收你的武器，售卖武器给你，有一把神话+的召唤流武器有隐藏选项，当玩家解锁遗物 哥布林编年史 后，解锁，可以让武器贩子送你这把武器并给你封口费</p>
-<h1 id="关于美术"><a href="#关于美术" class="headerlink" title="关于美术"></a>关于美术</h1><h2 id="玩家"><a href="#玩家" class="headerlink" title="玩家"></a>玩家</h2><blockquote>
-<p>玩家素材图为 128 * 128 像素，在编辑器中显示为 8 倍</p>
+<h3 id="2-天赋树"><a href="#2-天赋树" class="headerlink" title="2.天赋树"></a><del>2.天赋树</del></h3><h3 id="3-锻造大厅"><a href="#3-锻造大厅" class="headerlink" title="3.锻造大厅"></a><del>3.锻造大厅</del></h3><h3 id="4-背包"><a href="#4-背包" class="headerlink" title="4.背包"></a><del>4.背包</del></h3><p><del>人们常常因为有限的背包空间而感到苦恼，但有一位兽人并不这么想，俺寻思：“背包用来装东西，再用一个背包来装背包，再用一个背包来装装背包的背包，什么时候位置不够了就再用一个背包…”，顺带一提，这背包挺喜欢亮晶晶的东西的</del></p>
+<h3 id="5-通用商店"><a href="#5-通用商店" class="headerlink" title="5.通用商店"></a><del>5.通用商店</del></h3><p><del>售卖各类宝石，看广告在这里</del></p>
+<h3 id="6-武器贩子"><a href="#6-武器贩子" class="headerlink" title="6.武器贩子"></a><del>6.武器贩子</del></h3><p><del>回收你的武器，售卖武器给你，有一把神话+的召唤流武器有隐藏选项，当玩家解锁遗物 哥布林编年史 后，解锁，可以让武器贩子送你这把武器并给你封口费</del></p>
+<h1 id="关于美术"><a href="#关于美术" class="headerlink" title="关于美术"></a><del>关于美术</del></h1><h2 id="玩家"><a href="#玩家" class="headerlink" title="玩家"></a><del>玩家</del></h2><blockquote>
+<p><del>玩家素材图为 128 * 128 像素，在编辑器中显示为 8 倍</del></p>
 </blockquote>
-<h2 id="敌人"><a href="#敌人" class="headerlink" title="敌人"></a>敌人</h2><blockquote>
-<p>普通敌人素材图为 128 * 128 像素，在编辑器中显示为 8 倍</p>
+<h2 id="敌人"><a href="#敌人" class="headerlink" title="敌人"></a><del>敌人</del></h2><blockquote>
+<p><del>普通敌人素材图为 128 * 128 像素，在编辑器中显示为 8 倍</del></p>
 </blockquote>
-<h1 id="关于代码"><a href="#关于代码" class="headerlink" title="关于代码"></a>关于代码</h1><h2 id="项目结构"><a href="#项目结构" class="headerlink" title="项目结构"></a>项目结构</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><span class="line">/MyWeaponRoguelikeGame</span><br><span class="line">├── /assets                  # 资源文件</span><br><span class="line">│   ├── /art                 # 美术资源</span><br><span class="line">│   │   ├── /sprites         # 角色/武器/敌人精灵图</span><br><span class="line">│   │   ├── /tilesets        # 关卡瓦片集</span><br><span class="line">│   │   └── /ui              # UI元素</span><br><span class="line">│   ├── /sounds              # 音效资源</span><br><span class="line">│   │   ├── /sfx             # 效果音</span><br><span class="line">│   │   └── /bgm             # 背景音乐</span><br><span class="line">│   └── /fonts               # 字体文件</span><br><span class="line">├── /database                # SQLite数据库</span><br><span class="line">│   └── game_data.db         # 武器/敌人/关卡数据</span><br><span class="line">├── /scenes                  # 场景文件</span><br><span class="line">│   ├── /levels              # 关卡场景</span><br><span class="line">│   │   ├── levelTest.tscn   # 关卡 测试</span><br><span class="line">│   │   ├── level_1.tscn     # 关卡1</span><br><span class="line">│   │   └── level_2.tscn     # 关卡2</span><br><span class="line">│   ├── /ui                  # UI场景</span><br><span class="line">│   │   ├── main_menu.tscn   # 主菜单</span><br><span class="line">│   │   └── inventory.tscn   # 背包界面</span><br><span class="line">│   └── /game_world.tscn     # 主游戏场景（根节点）</span><br><span class="line">├── /scripts                 # GDScript代码</span><br><span class="line">│   ├── /autoload            # 单例脚本</span><br><span class="line">│   │   ├── WeapponManager.gd  # 游戏全局管理</span><br><span class="line">│   │   ├── PlayerManager.gd  # 玩家属性全局管理</span><br><span class="line">│   │   └── db_manager.gd    # SQLite数据库操作</span><br><span class="line">│   ├── /levels	             # 关卡测试脚本</span><br><span class="line">│   │   └── levelTest.gd     # 武器基类</span><br><span class="line">│   ├── /entities            # 实体脚本</span><br><span class="line">│   │   ├── player.gd        # 玩家逻辑</span><br><span class="line">│   │   ├── enemy.gd         # 敌人基类</span><br><span class="line">│   │   └── weapon.gd        # 武器基类</span><br><span class="line">│   ├── /ui                  # UI脚本</span><br><span class="line">│   │   ├── inventory_ui.gd  # 背包界面逻辑</span><br><span class="line">│   │   └── hud.gd           # 头顶UI（血条/弹药）</span><br><span class="line">│   └── /utils               # 工具脚本</span><br><span class="line">│       └── math_utils.gd    # 数学工具函数</span><br><span class="line">├── /addons                  # Godot插件（如需）</span><br><span class="line">├── /project.godot           # Godot项目配置文件</span><br><span class="line">└── /README.md               # 项目说明文档</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h2 id="项目结构"><a href="#项目结构" class="headerlink" title="项目结构"></a><del>项目结构</del></h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><span class="line">/MyWeaponRoguelikeGame</span><br><span class="line">├── /assets                  # 资源文件</span><br><span class="line">│   ├── /art                 # 美术资源</span><br><span class="line">│   │   ├── /sprites         # 角色/武器/敌人精灵图</span><br><span class="line">│   │   ├── /tilesets        # 关卡瓦片集</span><br><span class="line">│   │   └── /ui              # UI元素</span><br><span class="line">│   ├── /sounds              # 音效资源</span><br><span class="line">│   │   ├── /sfx             # 效果音</span><br><span class="line">│   │   └── /bgm             # 背景音乐</span><br><span class="line">│   └── /fonts               # 字体文件</span><br><span class="line">├── /database                # SQLite数据库</span><br><span class="line">│   └── game_data.db         # 武器/敌人/关卡数据</span><br><span class="line">├── /scenes                  # 场景文件</span><br><span class="line">│   ├── /levels              # 关卡场景</span><br><span class="line">│   │   ├── levelTest.tscn   # 关卡 测试</span><br><span class="line">│   │   ├── level_1.tscn     # 关卡1</span><br><span class="line">│   │   └── level_2.tscn     # 关卡2</span><br><span class="line">│   ├── /ui                  # UI场景</span><br><span class="line">│   │   ├── main_menu.tscn   # 主菜单</span><br><span class="line">│   │   └── inventory.tscn   # 背包界面</span><br><span class="line">│   └── /game_world.tscn     # 主游戏场景（根节点）</span><br><span class="line">├── /scripts                 # GDScript代码</span><br><span class="line">│   ├── /autoload            # 单例脚本</span><br><span class="line">│   │   ├── WeapponManager.gd  # 游戏全局管理</span><br><span class="line">│   │   ├── PlayerManager.gd  # 玩家属性全局管理</span><br><span class="line">│   │   └── db_manager.gd    # SQLite数据库操作</span><br><span class="line">│   ├── /levels	             # 关卡测试脚本</span><br><span class="line">│   │   └── levelTest.gd     # 武器基类</span><br><span class="line">│   ├── /entities            # 实体脚本</span><br><span class="line">│   │   ├── player.gd        # 玩家逻辑</span><br><span class="line">│   │   ├── enemy.gd         # 敌人基类</span><br><span class="line">│   │   └── weapon.gd        # 武器基类</span><br><span class="line">│   ├── /ui                  # UI脚本</span><br><span class="line">│   │   ├── inventory_ui.gd  # 背包界面逻辑</span><br><span class="line">│   │   └── hud.gd           # 头顶UI（血条/弹药）</span><br><span class="line">│   └── /utils               # 工具脚本</span><br><span class="line">│       └── math_utils.gd    # 数学工具函数</span><br><span class="line">├── /addons                  # Godot插件（如需）</span><br><span class="line">├── /project.godot           # Godot项目配置文件</span><br><span class="line">└── /README.md               # 项目说明文档</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
 
 
-<h2 id="武器系统全局单例-gd"><a href="#武器系统全局单例-gd" class="headerlink" title="武器系统全局单例.gd"></a>武器系统全局单例.gd</h2><blockquote>
-<p><strong>变量</strong>：</p>
-<p>持有武器所有属性</p>
-<p><strong>已实现：</strong></p>
-<ul>
-<li>词缀属性清零方法</li>
-<li>单个词缀属性解读方法</li>
-<li>通过id加载持有武器数据方法</li>
-<li>实例化武器节点方法：返回武器节点</li>
-</ul>
-<p><strong>未实现：</strong></p>
-<ul>
-<li>玩家当前持有武器表添加记录方法：调用 <strong>总武器表查找记录方法</strong> </li>
-<li>玩家当前持有武器表修改记录方法：升级武器，词缀刷新</li>
-<li>玩家当前持有武器表删除记录方法：销毁武器</li>
-<li>玩家当前持有武器表查找记录方法：背包浏览</li>
-<li>从总武器表中查找记录方法：图鉴</li>
-</ul>
+<h1 id="《渊》-Development-Log-V0-2"><a href="#《渊》-Development-Log-V0-2" class="headerlink" title="《渊》 Development Log V0.2"></a>《渊》 Development Log V0.2</h1><h2 id="项目定位重构（2026-7-23）"><a href="#项目定位重构（2026-7-23）" class="headerlink" title="项目定位重构（2026.7.23）"></a>项目定位重构（2026.7.23）</h2><h3 id="一、项目定位（最大的变化）"><a href="#一、项目定位（最大的变化）" class="headerlink" title="一、项目定位（最大的变化）"></a>一、项目定位（最大的变化）</h3><p> 原定位</p>
+<blockquote>
+<p>一个毕设刷宝类游戏</p>
 </blockquote>
-<h2 id="武器场景层"><a href="#武器场景层" class="headerlink" title="武器场景层"></a>武器场景层</h2><blockquote>
-<p><strong>场景：</strong></p>
-<ul>
-<li>Sprite2d：显示武器图片</li>
-<li>Timer：武器攻击间隔计时</li>
-</ul>
+<p>核心：刷宝，打怪，属性构筑</p>
+<hr>
+<p> 新定位</p>
+<blockquote>
+<p><strong>一个以经营驱动探索、以探索驱动刷宝、以刷宝驱动经营的世界。</strong></p>
 </blockquote>
-<h2 id="武器攻击特效层"><a href="#武器攻击特效层" class="headerlink" title="武器攻击特效层"></a>武器攻击特效层</h2>
+<p>游戏类型变为：</p>
+<blockquote>
+<p><strong>经营 × ARPG × 刷宝 × 采集 × 世界探索</strong></p>
+</blockquote>
+<p>五个玩法形成一个闭环</p>
+<hr>
+<h3 id="二、游戏名称"><a href="#二、游戏名称" class="headerlink" title="二、游戏名称"></a>二、游戏名称</h3><p><strong>《渊》</strong></p>
+<hr>
+<h3 id="三、游戏核心循环（重大更新）"><a href="#三、游戏核心循环（重大更新）" class="headerlink" title="三、游戏核心循环（重大更新）"></a>三、游戏核心循环（重大更新）</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">营业</span><br><span class="line">↓</span><br><span class="line">赚钱</span><br><span class="line">↓</span><br><span class="line">购买强化</span><br><span class="line">↓</span><br><span class="line">探索深渊</span><br><span class="line">↓</span><br><span class="line">获得材料</span><br><span class="line">↓</span><br><span class="line">制作饮品</span><br><span class="line">↓</span><br><span class="line">营业</span><br></pre></td></tr></table></figure>
+
+<p>金币不再只是货币。</p>
+<p>金币连接整个世界。</p>
+<hr>
+<h3 id="四、金币用途（新增）"><a href="#四、金币用途（新增）" class="headerlink" title="四、金币用途（新增）"></a>四、金币用途（新增）</h3><p>1、武器商</p>
+<p>出售：</p>
+<p>已经完成随机词条的武器。</p>
+<p>例如：</p>
+<p>烈焰长枪</p>
+<p>★★★★★</p>
+<p>暴击+12%</p>
+<p>火焰增伤+25%</p>
+<p>售价：</p>
+<p>45000金币</p>
+<p>玩家不用自己刷。</p>
+<p>也可以赚钱购买。</p>
+<hr>
+<p>2、厨具商</p>
+<p>出售：</p>
+<p>不同厨具。</p>
+<p>例如：</p>
+<p>铜锅</p>
+<p>银锅</p>
+<p>龙骨蒸馏器</p>
+<p>恶魔炼金台</p>
+<p>作用：</p>
+<p>影响：</p>
+<ul>
+<li>属性保留率</li>
+<li>评分</li>
+<li>可制作配方</li>
+<li>特殊效果</li>
+</ul>
+<hr>
+<p>3、材料商</p>
+<p>出售：</p>
+<p>普通材料。</p>
+<p>稀有材料。</p>
+<p>今日特价。</p>
+<p>今日缺货。</p>
+<p>形成市场。</p>
+<hr>
+<p>4、黑市（后期）</p>
+<p>出售：</p>
+<p>极其昂贵：</p>
+<ul>
+<li>禁忌材料</li>
+<li>传奇武器</li>
+<li>被污染素材</li>
+</ul>
+<p>价格极高。</p>
+<hr>
+<p>5、收藏商（新增）</p>
+<p>出售：</p>
+<p>图鉴。</p>
+<p>失落菜谱。</p>
+<p>顾客资料。</p>
+<p>特殊装饰。</p>
+<hr>
+<h3 id="五、刷宝重新定位（重大）"><a href="#五、刷宝重新定位（重大）" class="headerlink" title="五、刷宝重新定位（重大）"></a>五、刷宝重新定位（重大）</h3><p>以前：</p>
+<p>刷装备。</p>
+<p>现在：</p>
+<p>刷一切，包括：武器  材料  隐藏素材  顾客  剧情  特殊事件  世界碎片</p>
+<p>玩家永远不知道：</p>
+<p>下一次下渊会获得什么。</p>
+<hr>
+<h3 id="六、武器定位改变（重大）"><a href="#六、武器定位改变（重大）" class="headerlink" title="六、武器定位改变（重大）"></a>六、武器定位改变（重大）</h3><p>以前：</p>
+<p>武器是核心。</p>
+<p>现在：</p>
+<p>武器只是工具。</p>
+<p>玩家为了：</p>
+<p>获得更高级材料。</p>
+<p>进入更深层。</p>
+<p>完成订单。</p>
+<p>才需要武器。</p>
+<p>这会让成长目标更加自然。</p>
+<hr>
+<h3 id="七、订单系统（新增设计）"><a href="#七、订单系统（新增设计）" class="headerlink" title="七、订单系统（新增设计）"></a>七、订单系统（新增设计）</h3><p>订单：</p>
+<p>不仅赚钱。</p>
+<p>还能引导Build。</p>
+<p>例如：</p>
+<p>订单：</p>
+<p>高魔力</p>
+<p>低腐败</p>
+<p>冰余韵</p>
+<p>↓</p>
+<p>玩家发现：</p>
+<p>第三层材料。</p>
+<p>↓</p>
+<p>第三层全是冰怪。</p>
+<p>↓</p>
+<p>购买火武器。</p>
+<p>↓</p>
+<p>完成订单。</p>
+<p>订单自然成为：</p>
+<p>Build引导器。</p>
+<p>而不是教程。</p>
+<hr>
+<h3 id="八、经济系统升级（新增）"><a href="#八、经济系统升级（新增）" class="headerlink" title="八、经济系统升级（新增）"></a>八、经济系统升级（新增）</h3><p>金币可以买：</p>
+<p>普通资源。</p>
+<p>但是：</p>
+<p>传奇资源不能。</p>
+<p>例如：</p>
+<p>传奇厨具：</p>
+<p>必须完成NPC任务。</p>
+<p>传奇菜谱：</p>
+<p>必须实验。</p>
+<p>传奇武器：</p>
+<p>需要武器匠打造。</p>
+<p>形成：</p>
+<p>金币+</p>
+<p>探索+</p>
+<p>任务</p>
+<p>三种成长方式。</p>
+<hr>
+<h3 id="九、探索定位"><a href="#九、探索定位" class="headerlink" title="九、探索定位"></a>九、探索定位</h3><p>探索：</p>
+<p>不是刷怪。</p>
+<p>而是寻找：</p>
+<p>材料。</p>
+<p>故事。</p>
+<p>生态。</p>
+<p>顾客需求。</p>
+<p>彩蛋。</p>
+<p>战斗只是：</p>
+<p>探索过程中的阻碍。</p>
+<hr>
+<h3 id="十、材料系统（更新）"><a href="#十、材料系统（更新）" class="headerlink" title="十、材料系统（更新）"></a>十、材料系统（更新）</h3><p>每个材料拥有：</p>
+<p>基础属性：</p>
+<blockquote>
+<p>鲜味<br>活性<br>腐败<br>魔力</p>
+<p>……</p>
+</blockquote>
+<p>标签:</p>
+<blockquote>
+<p>植物<br>液体<br>昆虫<br>深渊<br>骨骼<br>……</p>
+</blockquote>
+<p>隐藏属性：</p>
+<blockquote>
+<p>遇火翻倍。</p>
+<p>月圆增强。</p>
+<p>与某材料冲突。</p>
+<p>隐藏配方。</p>
+</blockquote>
+<h3 id="十一、料理实验"><a href="#十一、料理实验" class="headerlink" title="十一、料理实验"></a>十一、料理实验</h3><p>玩家：</p>
+<p>不是照菜谱。</p>
+<p>而是实验。</p>
+<p>例如：</p>
+<p>玩家：</p>
+<p>牛奶+</p>
+<p>夜花+</p>
+<p>史莱姆胶</p>
+<p>成功：</p>
+<p>？？？？？</p>
+<p>隐藏饮品。</p>
+<p>实验将成为：</p>
+<p>重要玩法。</p>
+<hr>
+<h3 id="十二、人类与深渊种族（强化）"><a href="#十二、人类与深渊种族（强化）" class="headerlink" title="十二、人类与深渊种族（强化）"></a>十二、人类与深渊种族（强化）</h3><p>这是整个游戏：</p>
+<p>最大特色。</p>
+<p>例如：</p>
+<p>恶魔喜欢：</p>
+<p>高魔力。</p>
+<p>腐败。</p>
+<p>刺激。</p>
+<p>人类喜欢：</p>
+<p>低魔力。</p>
+<p>清香。</p>
+<p>自然。</p>
+<p>卖错：</p>
+<p>扣钱。</p>
+<p>满意：</p>
+<p>高额小费。</p>
+<hr>
+<h3 id="十三、未来可能系统（灵感记录）"><a href="#十三、未来可能系统（灵感记录）" class="headerlink" title="十三、未来可能系统（灵感记录）"></a>十三、未来可能系统（灵感记录）</h3><h2 id="灵感①——天气影响深渊"><a href="#灵感①——天气影响深渊" class="headerlink" title="灵感①——天气影响深渊"></a>灵感①——天气影响深渊</h2><p>雨天：</p>
+<p>蘑菇大量刷新。</p>
+<p>火山层：</p>
+<p>温度下降。</p>
+<p>玩家：</p>
+<p>改变采集路线。</p>
+<hr>
+<h2 id="灵感②——武器耐久"><a href="#灵感②——武器耐久" class="headerlink" title="灵感②——武器耐久"></a>灵感②——武器耐久</h2><p>不是坏掉。</p>
+<p>而是：</p>
+<p>沾染深渊污染。</p>
+<p>需要净化。</p>
+<hr>
+<h2 id="灵感③——深渊生态链"><a href="#灵感③——深渊生态链" class="headerlink" title="灵感③——深渊生态链"></a><del>灵感③——深渊生态链</del></h2><p><del>例如：</del></p>
+<p><del>玩家：</del></p>
+<p><del>杀太多狼。</del></p>
+<p><del>↓</del></p>
+<p><del>兔子暴增。</del></p>
+<p><del>↓</del></p>
+<p><del>草减少。</del></p>
+<p><del>↓</del></p>
+<p><del>植物材料灭绝。</del></p>
+<p><del>世界动态变化。</del></p>
+<hr>
+<h2 id="灵感④——顾客记忆"><a href="#灵感④——顾客记忆" class="headerlink" title="灵感④——顾客记忆"></a>灵感④——顾客记忆</h2><p>顾客：</p>
+<p>记住：</p>
+<p>玩家。</p>
+<p>例如：</p>
+<p>“上次那杯酒很好喝。”</p>
+<p>“别放那么多腐败。”</p>
+<p>形成熟客。</p>
+<hr>
+<h2 id="灵感⑤——材料陈化"><a href="#灵感⑤——材料陈化" class="headerlink" title="灵感⑤——材料陈化"></a>灵感⑤——材料陈化</h2><p>材料：</p>
+<p>放仓库。</p>
+<p>时间越久。</p>
+<p>味道变化。</p>
+<p>例如：</p>
+<p>葡萄：</p>
+<p>↓</p>
+<p>葡萄酒。</p>
+<p>↓</p>
+<p>陈酿。</p>
+<p>↓</p>
+<p>极品陈酿。</p>
+<hr>
+<h2 id="灵感⑥——厨具成长"><a href="#灵感⑥——厨具成长" class="headerlink" title="灵感⑥——厨具成长"></a>灵感⑥——厨具成长</h2><p>锅：</p>
+<p>不是换新的。</p>
+<p>而是：</p>
+<p>陪伴成长。</p>
+<p>例如：</p>
+<p>老铁锅：</p>
+<p>制作100次：</p>
+<p>↓</p>
+<p>觉醒。</p>
+<p>↓</p>
+<p>永久：</p>
+<p>鲜味+10%。</p>
+<hr>
+<h2 id="灵感⑦——武器商真实库存"><a href="#灵感⑦——武器商真实库存" class="headerlink" title="灵感⑦——武器商真实库存"></a>灵感⑦——武器商真实库存</h2><p>今天：</p>
+<p>没有长枪。</p>
+<p>只有：</p>
+<p>斧头。</p>
+<p>玩家只能：</p>
+<p>等待。</p>
+<p>或者：</p>
+<p>委托打造。</p>
+<p>而不是无限刷新商店。</p>
+<hr>
+<h2 id="灵感⑧——顾客带来世界事件"><a href="#灵感⑧——顾客带来世界事件" class="headerlink" title="灵感⑧——顾客带来世界事件"></a>灵感⑧——顾客带来世界事件</h2><p>例如：</p>
+<p>一位旅行商人来到店里，说：</p>
+<blockquote>
+<p>“第三层最近出现了会唱歌的花。”</p>
+</blockquote>
+<p>这既是一句闲聊，也是一个探索线索。玩家第二天前往第三层，真的能找到新的材料。</p>
+<p>顾客不仅是订单发布者，也是世界信息的传播者。</p>
+<hr>
+<h2 id="灵感⑨——“知识也是刷宝”"><a href="#灵感⑨——“知识也是刷宝”" class="headerlink" title="灵感⑨——“知识也是刷宝”"></a>灵感⑨——“知识也是刷宝”</h2><p>除了武器和材料，玩家还能获得：</p>
+<ul>
+<li>新配方</li>
+<li>新材料认知</li>
+<li>新生态记录</li>
+<li>新种族文化</li>
+</ul>
+<p>图鉴不是单纯收集，而是真正扩展玩家对《渊》的理解。一次实验成功、一次陌生顾客的评价，都可能成为一种”掉落”。</p>
+<hr>
+<h2 id="灵感⑩——“饮品是故事”"><a href="#灵感⑩——“饮品是故事”" class="headerlink" title="灵感⑩——“饮品是故事”"></a>灵感⑩——“饮品是故事”</h2><p>最顶级的饮品，不只是数值最高。</p>
+<p>例如：</p>
+<p>一位恶魔老人喝到某杯饮品后，说：</p>
+<blockquote>
+<p>“这是我三百年前家乡的味道。”</p>
+</blockquote>
+<p>你获得的不是金币，而是一段故事、一张旧地图，甚至开启一条新的探索路线。</p>
+<p>玩家会意识到：<strong>自己调制的不只是饮料，而是在连接不同生命的记忆。</strong></p>
+<hr>
+<p>以后每次新增系统时，问问自己吧：<strong>它是在丰富这个世界，还是只是增加一个功能？</strong></p>
+
     </div>
 
     

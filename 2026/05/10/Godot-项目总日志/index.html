@@ -28,7 +28,7 @@
 <meta property="og:description" content="前言 总日志">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-05-10T15:28:42.000Z">
-<meta property="article:modified_time" content="2026-05-25T09:27:00.663Z">
+<meta property="article:modified_time" content="2026-10-15T17:57:07.328Z">
 <meta property="article:author" content="小沐">
 <meta property="article:tag" content="博客">
 <meta property="article:tag" content="笔记">
@@ -145,13 +145,13 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">29</span>
+          <span class="site-state-item-count">39</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">15</span>
+        <span class="site-state-item-count">20</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
@@ -219,7 +219,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-05-25 17:27:00" itemprop="dateModified" datetime="2026-05-25T17:27:00+08:00">2026-05-25</time>
+      <time title="修改时间：2026-10-16 01:57:07" itemprop="dateModified" datetime="2026-10-16T01:57:07+08:00">2026-10-16</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -385,14 +385,210 @@
 <li>在敌人基类建设完后应该和伤害测试敌人对齐函数等</li>
 </ul>
 <h2 id="20260520工作总结-1"><a href="#20260520工作总结-1" class="headerlink" title="20260520工作总结"></a>20260520工作总结</h2><p>构建了基本的敌人基类，抗性组件，生命组件，异常状态组件</p>
-<h1 id="20260525"><a href="#20260525" class="headerlink" title="20260525"></a>20260525</h1><p>开始思考怎么构建敌人的结构才能满足游戏需要</p>
+<h1 id="20260525-0526"><a href="#20260525-0526" class="headerlink" title="20260525 - 0526"></a>20260525 - 0526</h1><p>开始思考怎么构建敌人的结构才能满足游戏需要</p>
 <p>我想提取敌人的共性作为一个脚本：</p>
 <ul>
 <li><p><strong>伤害包处理脚本</strong>：都会收到伤害包，都需要处理伤害包，假设敌人拥有抗性字典，那么这个所有敌人都需要的脚本的函数应该接受这个字典处理伤害，返回一个处理后的伤害包，这个伤害包要包含伤害大小，是否暴击（用于伤害飘字）</p>
 </li>
-<li><p>都需要寻路</p>
+<li><p>都需要寻路 ai</p>
+</li>
+<li><p>都需要处理异常状态</p>
 </li>
 </ul>
+<h2 id="工作总结"><a href="#工作总结" class="headerlink" title="工作总结"></a>工作总结</h2><p>做好了五种异常状态的应用，接下来应该尝试剥离一个基础敌人脚本出来，从slime身上，当然五种异常状态的代码还有不小的问题，且没有和玩家的属性进行联动，明天需要继续修改</p>
+<h1 id="20260528-0529"><a href="#20260528-0529" class="headerlink" title="20260528 - 0529"></a>20260528 - 0529</h1><p>已经修复了异常状态组件，并且可以复用，这很好</p>
+<p>开始试图制作关卡模板level1</p>
+<p>gpt 给出的关卡结构模板：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">BaseLevel(Node2D)</span><br><span class="line">├── Background</span><br><span class="line">├── Gameplay</span><br><span class="line">│   ├── EnemyContainer</span><br><span class="line">│   ├── LootContainer</span><br><span class="line">│   ├── EffectContainer</span><br><span class="line">│   └── ProjectileContainer</span><br><span class="line">│</span><br><span class="line">├── Managers</span><br><span class="line">│   ├── EnemySpawner		生成敌人</span><br><span class="line">│   ├── WaveManager			游戏时间推进</span><br><span class="line">│   └── DifficultyScaler	数值成长（暂时不需要，或者说有限的数值成长）</span><br><span class="line">│</span><br><span class="line">├── Camera2D</span><br><span class="line">└── UI</span><br></pre></td></tr></table></figure>
+
+<p>已经成功制作出一个关卡模板，虽然稚嫩，但是能用于快速开发中</p>
+<p>回到敌人上来，继续完善敌人逻辑</p>
+<p>制作了敌人攻击动画，移动动画，死亡动画</p>
+<p>，还有，敌人基类应该有简易状态机代码，移动，死亡，和攻击的，移动代码是在寻敌和移动组件里的，所以可以直接操作这个组件里的should_stop变量来达到什么时候移动，而攻击的转换则是当敌人与玩家距离小于等于敌人的攻击距离时进行攻击，并且每次攻击要确保can_attack为true，can_attack要通过判断距离上次攻击的时间是否大于敌人可攻击时间</p>
+<h2 id="工作总结-1"><a href="#工作总结-1" class="headerlink" title="工作总结"></a>工作总结</h2><p>已经完成了敌人的最简设计，包含移动，攻击，死亡</p>
+<h1 id="20260605"><a href="#20260605" class="headerlink" title="20260605"></a>20260605</h1><p>在前面的探索工作中，已经把存储架构定为 本地数据库 + godot内辅助存储，那么现在先确定玩家武器表拥有的字段和含义，再对其做减法获得武器模板表</p>
+<h2 id="工作总结-2"><a href="#工作总结-2" class="headerlink" title="工作总结"></a>工作总结</h2><p>已完成 <strong>玩家武器实例表</strong> 与 <strong>武器模版表</strong> 的重构，详见：<a href="/2026/03/31/Godot-%E9%A1%B9%E7%9B%AE%E6%97%A5%E5%BF%97-%E6%95%B0%E6%8D%AE%E5%BA%93/">Godot-项目日志-数据库</a></p>
+<h1 id="20260610"><a href="#20260610" class="headerlink" title="20260610"></a>20260610</h1><p>准备开始制作玩家的背包</p>
+<p>ai告诉我应该这么做：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">怪物死亡</span><br><span class="line">↓</span><br><span class="line">掉落表</span><br><span class="line">↓</span><br><span class="line">抽到武器模板ID</span><br><span class="line">↓</span><br><span class="line">生成武器实例</span><br><span class="line">↓</span><br><span class="line">写入weapon_instance</span><br><span class="line">↓</span><br><span class="line">生成地面掉落物</span><br><span class="line">↓</span><br><span class="line">玩家拾取</span><br><span class="line">↓</span><br><span class="line">进入Inventory</span><br></pre></td></tr></table></figure>
+
+<p>可算是把掉落武器，进入数据库，写明白了</p>
+<ul>
+<li>确认背包需求<ul>
+<li>背包分为多个分区，也就是标签页，目前分组有 武器，防具，饰品，其他</li>
+<li>背包无法在关卡中打开，只能在主界面打开，关卡中掉落的物品会进入背包</li>
+<li>在背包的武器页面，屏幕平等分为三份，最左侧是一个player实例，因为替换武器时我想让玩家可以直观的看到结果，中间的是物品栏，右侧是武器详细信息，当选中某一武器时会在右侧显示</li>
+</ul>
+</li>
+</ul>
+<p>已经搭建了 <strong>物品管理器</strong> 全局单例，开始准备搭建背包场景</p>
+<h2 id="工作总结-3"><a href="#工作总结-3" class="headerlink" title="工作总结"></a>工作总结</h2><p>重构了 DropManager，通过测试可以正常获取<strong>武器模板表</strong>中的武器数据</p>
+<h1 id="20260619"><a href="#20260619" class="headerlink" title="20260619"></a>20260619</h1><p>继续制作背包，上期已经成功搭建了基础框架场景，也花了几天将背包的背景画出来了，接下来将在这些的基础上开发武器背包页面</p>
+<p>武器页面的节点结构：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">└── Content (HBoxContainer)                  # 三栏布局</span><br><span class="line">    │</span><br><span class="line">    ├── LeftPanel (MarginContainer)          # 左侧背包区域</span><br><span class="line">    │   │</span><br><span class="line">    │   └── ItemGrid (GridContainer)         # 物品格子</span><br><span class="line">    │</span><br><span class="line">    ├── CenterPanel (CenterContainer)        # 中间角色展示</span><br><span class="line">    │   │</span><br><span class="line">    │   └── PlayerPreview (SubViewportContainer)</span><br><span class="line">    │       │</span><br><span class="line">    │       └── SubViewport</span><br><span class="line">    │           │</span><br><span class="line">    │           ├── Camera2D</span><br><span class="line">    │           └── Player</span><br><span class="line">    │</span><br><span class="line">    └── RightPanel (VBoxContainer)           # 右侧详情栏</span><br><span class="line">        │</span><br><span class="line">        ├── ItemIcon (TextureRect)</span><br><span class="line">        │</span><br><span class="line">        ├── ItemName (Label)</span><br><span class="line">        │</span><br><span class="line">        ├── ItemRarity (Label)</span><br><span class="line">        │</span><br><span class="line">        ├── ItemStats (RichTextLabel)</span><br><span class="line">        │</span><br><span class="line">        ├── ItemAffixes (RichTextLabel)</span><br><span class="line">        │</span><br><span class="line">        └── ItemDescription (RichTextLabel)</span><br></pre></td></tr></table></figure>
+
+<h2 id="工作总结-4"><a href="#工作总结-4" class="headerlink" title="工作总结"></a>工作总结</h2><p>完成了左侧武器列表架构，完成武器分页方案，设计了数据库的查询接口，完成装备格子，完成了第一个工具类代码，完成中间角色预览方案，完成右侧详细页基础</p>
+<h1 id="20260624"><a href="#20260624" class="headerlink" title="20260624"></a>20260624</h1><p>发烧了几天，接着完善一定的背包功能，目标实现右键武器格子可以唤出对话框</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">WeaponSlot</span><br><span class="line">    ↓</span><br><span class="line">  右键</span><br><span class="line">    ↓</span><br><span class="line">实例化 EquipDialog</span><br><span class="line">    ↓</span><br><span class="line">传入 weapon_id</span><br><span class="line">    ↓</span><br><span class="line"> 点击装备</span><br><span class="line">    ↓</span><br><span class="line">PlayerManager.player_weapon_id = weapon_id</span><br><span class="line">    ↓</span><br><span class="line">发出 player_weapon_id_change</span><br><span class="line">    ↓</span><br><span class="line">切换武器</span><br></pre></td></tr></table></figure>
+
+<p>可以十分钟直接搓出来了一个奇丑无比但是功能非常对的是否装备对话框</p>
+<p>准备开始全新的模块：防具模块，暂时先画两个素材图</p>
+<h1 id="20260629"><a href="#20260629" class="headerlink" title="20260629"></a>20260629</h1><p>期末考试考完啦，现在开始重构游戏的数据存储结构：</p>
+<p>现在遇到的问题是武器可能有动画，有特效，甚至有的武器可能有一套动画资源，有的武器可能有两套动画资源，这很难使用sql来存储了</p>
+<p>正在更改数据库中格式</p>
+<p>需要更子弹获取</p>
+<p>重构一系列资源获取类代码</p>
+<p>下一步开始编写防具</p>
+<h2 id="工作总结-5"><a href="#工作总结-5" class="headerlink" title="工作总结"></a>工作总结</h2><p>我重构了存储结构，为以后能存储动画，特效等打好了地基，同时给出新的方向，没有编写人物没有武器时的状态，即当前武器id为-1时为空手状态</p>
+<h1 id="20260630"><a href="#20260630" class="headerlink" title="20260630"></a>20260630</h1><p>额暂时先不做空手状态，我们需要弄清楚防具的需求：</p>
+<p>头部，身体，腿部，暂时分为这三种，存储的东西也很简单</p>
+<h2 id="工作总结-6"><a href="#工作总结-6" class="headerlink" title="工作总结"></a>工作总结</h2><p>今天从素材图上分离了新手套装的胸甲和护腿，为三个部位建立了资源模板，建立了两张数据表，下一步整理掉落逻辑</p>
+<h1 id="20260713"><a href="#20260713" class="headerlink" title="20260713"></a>20260713</h1><p>我淦，出了点事情太久没打代码，已经记不到在哪儿了</p>
+<p>只能重新看看</p>
+<p>正在看以前的代码，发现：</p>
+<p><strong>防具必须检测当id为-1的情况，即防具为空光着身体的情况</strong></p>
+<p><strong>防具特殊效果层的函数是空</strong></p>
+<p>看了一下防具管理器的代码，没有太大问题，就改了个缩进</p>
+<p>写到了玩家实例上，添加图片的地方了</p>
+<h1 id="20260714"><a href="#20260714" class="headerlink" title="20260714"></a>20260714</h1><p>回来了，这里成功把头部装备的装备方法和卸下方法写出来了，其实就是改PlayerManager里的 id为新头部id或者-1</p>
+<p>真厉害啊大沐</p>
+<h1 id="20260718"><a href="#20260718" class="headerlink" title="20260718"></a>20260718</h1><p>所有护甲实现了更换</p>
+<p>下一步完善护甲的背包，然后就是做第一关了，然后怪物的掉落</p>
+<p>完善了背包的一些ui设计，让他看起来更正确，接下来是准备做护甲的背包</p>
+<h1 id="20260720"><a href="#20260720" class="headerlink" title="20260720"></a>20260720</h1><p>在gpt的帮助下实现了背包的切换按钮的逻辑和动画，实现了切换页面时胃酸翻涌的过场动画</p>
+<h1 id="20260724（项目变更）"><a href="#20260724（项目变更）" class="headerlink" title="20260724（项目变更）"></a>20260724（项目变更）</h1><p>项目核心玩法发生巨大变更，详情查看毕设项目日志</p>
+<h1 id="20260804（引导流程-·-新）"><a href="#20260804（引导流程-·-新）" class="headerlink" title="20260804（引导流程 · 新）"></a>20260804（引导流程 · 新）</h1><p>好了，我准备搭建的引导流程是：</p>
+<p>全局脚本需要有最简单的金币系统，客人评级系统，声望系统，材料掉落系统，材料存储系统，背包系统</p>
+<p>有一个主界面，右上角有两个按钮，一个是来杯好茶，另一个是直面深渊，点来杯好茶就换页面，进入客人点单页面，客人点单页面是这样的，一个横亘屏幕两边的长桌，右边是一只会动的食人花作为收银员，食人花旁边是出餐区，可以从最右边的抽屉框里选择做好的饮品拖入出餐区，抽屉框是一个格子区域，有3列，4行，出餐区最多只存在有一个饮品，旧的饮品没处理时，拖入新的饮品会替换，当饮品处在出餐区时，抽屉里的，左边是排队的客人，客人的前两个分别是普通人类和一个史莱姆，最前面的客人会有一个对话框告诉你他需要一杯什么样的饮品，对话框下有两个选择，第一个是提交饮品，也就是出餐区放置的饮品，饮品会飞到客人嘴边然后喝完，如果没有饮品则无法选择第一个，第二个是赶走客人，但是引导关卡中也是无法选择的，引导将圈出客人的要求，然后引导点击左上角返回大厅按钮，然后引导点击“直面深渊”按钮，然后右边抽屉框浮现，引导选层级，层级只有一个大层那就是腐草平原，然后有两个小层，引导选择第一关腐草浅滩（第二个需要金币解锁），然后点击后将进入新的2d俯视角场景，也就是关卡，关卡中会有怪物不断靠近玩家，然后直接死亡，不需要复杂的掉落计算逻辑，直接固定没关给固定材料（demo），关卡中随机方向随机区间距离中刷新资源点，玩家走到资源点直接判定关卡结束，然后关卡结算页面，直接给出固定的材料：幽光草 * 4，史莱姆凝胶 * 4，所有材料需要具备标签数组，这里这两种材料都是“基底”标签，代表可以在饮品基底选择中出现，材料都需要具备属性字典</p>
+<p>材料拥有吸收属性值这一隐藏属性，固体材料基于份数计算，液体材料基于倒入具体的“渊粒”计算，吸收属性值这一字典中将会向下取整</p>
+<p>材料标签会拥有流体和固体，如果为流体，则在制作过程中将会以颗粒流体的形式出现，且只能拖入“液体准备区”，若为固体，则会拥有碰撞体积，会和流体与固体进行碰撞，且当该固体的密度与流体相差不大时（正负0.1）时会是漂浮状态，如果固体密度大于流体密度则会根据密度之差的速度沉入杯底，如果固体密度小于流体密度则会根据密度之差的速度向水面漂浮，所有的固体都拥有重心点，漂浮位置沉底位置应基于重心点计算，固体和流体都拥有真实的物理引擎（2d），流体每100渊粒就制作100个粒子，流体粒子间会根据隐藏融合标签数组进行融合，比如水拥有融合标签数组：[1],则所有流体材料融合标签里包含1的都会和水进行融合，融合后的吸收属性值上限也会进行融合，且密度会根据融合前的体积重新计算</p>
+<p>（这里我可能有些考虑不到的细节欢迎补充）</p>
+<p>材料还会拥有一些隐藏的标签，比如“透明”，“颜色值”等等<br>因为流体实例会根据这些隐藏标签动态生成，而固体直接生成图片和碰撞区域，但可能会根据这些标签生成一些特效环绕，不过第一版应尽量简单</p>
+<p>幽光草标签：“基底”，“固体” </p>
+<p>幽光草属性为：渊粒：100（代表计量单位，相当于100g&#x2F;份材料），密度：0.3，（用于饮品制作中的各种视觉状态计算），香味：5（即5点香味&#x2F;份，用于客人喜好评分系统），魔力：2（即2点魔力&#x2F;份，用于客人喜好评分系统，以及杯子承受系统）。</p>
+<p> 史莱姆凝胶标签：“基底”，“流体”</p>
+<p>史莱姆凝胶属性：渊粒：200，密度：1.2，魔力：5，腥味：1（1点腥味&#x2F;份，用于客人评分系统）</p>
+<p>关卡结算完后再次引导玩家到客人点单页面，客人订单页面最下面有一个向下的箭头，代表开始制作饮品，第一个工序是杯子选择，杯子的强度只对应材料的魔力属性，当杯子中的总魔力属性大于杯子承受强度后制作失败，退回客人订单页，杯子具有容量属性，杯子选择界面就是一个杯子柜，从上到下，从左到右排列，玩家初始只拥有小玻璃杯和中玻璃杯，对应的强度分别是10和15，容量分别是1000渊粒和1500渊粒，一杯饮品至少需要过半才能算制作完毕，选择完杯子后杯子会高亮，这时点击杯子选择页面最下面的向下按钮后进入制作页面，制作页面中中间摆放的是刚才选择的杯子的实例，上面是流体类材料的水管，左侧是材料选择框，所有获得的材料都存放在该格子框里，其中有无限份的水，刚获得的两种基底材料，引导玩家将格子框中的水拖入流体选择水管，每次点击水管旁边的拉杆会放出100渊粒的水，根据重力掉入正下方杯子中,引导玩家点击8次，然后引导玩家从材料选择柜中拖动一份幽光草放在杯子上方然后松开鼠标，叶子实例会从松开鼠标的地方生成，然后根据隐藏标签中的重力加速度落入杯中，然后它落入后会漂浮与水面，然后引导玩家左键拿起左边墙上的工具栏里的搅拌长柄勺（注意杯子的杯壁杯底和工具是存在碰撞关系的）</p>
+<p>搅拌这道工序将检测杯子中是否有隐藏标签为未搅拌的固体，是否含有液体，杯子中液体实例吸收的属性是否已经达到该液体的max，如没有则搅拌将把固体材料中属性最高的属性去掉，并根据小游戏的完成度以0.5 - 1.5 的倍率移动到液体的吸收属性区域，小游戏为10秒，其中标签为未搅拌的固体将会高亮显示，漩涡将在液体范围中随机出现，被碰到后消失并生成新的，最后统计碰到的漩涡数量来生成小游戏完成度，引导应说明游戏规则<br>当搅拌完成后引导玩家点击左下角完成按钮保存该饮品实例，引导玩家点击左下角按钮出餐按钮回到客人点单页，然后引导玩家把已经存入右边柜子里的制作好的饮品拖入出餐口，然后引导玩家点击提交饮品选项，客人根据客人模板中的客人喜欢来结算满意程度，根据满意程度给出金币和声望，</p>
+<p>饮品制作中时基底只能有一种种类，当杯子感应到有基底标签的材料放入时（不论是流体还是固体），那么将会记录该材料的最高属性是哪一个，当饮品制作完成时会将最终饮品的该属性*1.1</p>
+<p>显然，这些描述包含了大量的规则和引导教程实际以及技术细节，我需要你帮忙把它们分开理清，变成一个我真正能看懂的demo实现目标</p>
+<h1 id="20260827（变更原型技术确定-icon图标绘画-部分bug修复）"><a href="#20260827（变更原型技术确定-icon图标绘画-部分bug修复）" class="headerlink" title="20260827（变更原型技术确定 + icon图标绘画 + 部分bug修复）"></a>20260827（变更原型技术确定 + icon图标绘画 + 部分bug修复）</h1><p>这一个月去电子厂打了螺丝，顺便用trae半变更的 <strong>2D粒子伪液体系统</strong> 跑通了，下一步可以准备移植了</p>
+<p>修复了显示bug，现在玩家初始应该直接穿戴初始套装而不是裸着</p>
+<p>绘制了防具的icon</p>
+<h1 id="20260828（恶性隐性bug修复-最基础武器-拳头-制作）"><a href="#20260828（恶性隐性bug修复-最基础武器-拳头-制作）" class="headerlink" title="20260828（恶性隐性bug修复 + 最基础武器 拳头 制作）"></a>20260828（恶性隐性bug修复 + 最基础武器 拳头 制作）</h1><p>发现多个隐形bug，当错误武器id出现时不会报错，且如果武器id重复怎根本不会刷新武器<br>目前考虑解决办法为：出错直接设置武器为0，即拳头，后续观察防具是否具有相同bug</p>
+<p>需为武器补充基本武器：拳头</p>
+<p> 拳头如果不进数据库的话就必须拦截id查询</p>
+<p>但是不进数据库数据库分页得写额外逻辑，直接在武器管理器的ready里查询数据库是否拥有id为1的武器，如果没有就直接添加，稀有度为 -1，代表特殊</p>
+<p>后续武器管理器需大改，将大部分武器报错部位全切换为拳头</p>
+<p>已制作成功，具备demo运行能力</p>
+<h1 id="20260829"><a href="#20260829" class="headerlink" title="20260829"></a>20260829</h1><p>初步开始理解 <strong>2D粒子液体</strong> ，也就是 <strong>深渊好茶</strong> 项目，准备合并前工作</p>
+<h3 id="①-材料有新鲜度"><a href="#①-材料有新鲜度" class="headerlink" title="① 材料有新鲜度"></a>① 材料有新鲜度</h3><p>解决：</p>
+<blockquote>
+<p>无限囤货。</p>
+</blockquote>
+<p>↓</p>
+<h3 id="②-产地有资源生态"><a href="#②-产地有资源生态" class="headerlink" title="② 产地有资源生态"></a>② 产地有资源生态</h3><p>解决：</p>
+<blockquote>
+<p>无限薅同一张地图。</p>
+</blockquote>
+<p>↓</p>
+<h3 id="③-低级产地会随着游戏进度产生变异材料"><a href="#③-低级产地会随着游戏进度产生变异材料" class="headerlink" title="③ 低级产地会随着游戏进度产生变异材料"></a>③ 低级产地会随着游戏进度产生变异材料</h3><p>解决：</p>
+<blockquote>
+<p>低级地图彻底过时。</p>
+</blockquote>
+<p>↓</p>
+<h3 id="④-不同产地拥有独特属性生态"><a href="#④-不同产地拥有独特属性生态" class="headerlink" title="④ 不同产地拥有独特属性生态"></a>④ 不同产地拥有独特属性生态</h3><p>解决：</p>
+<blockquote>
+<p>玩家没有理由永远只刷最高级地图。</p>
+</blockquote>
+<p>↓</p>
+<h3 id="⑤-订单驱动生产"><a href="#⑤-订单驱动生产" class="headerlink" title="⑤ 订单驱动生产"></a>⑤ 订单驱动生产</h3><p>解决：</p>
+<blockquote>
+<p>“我先把所有材料薅光，做不做饮品无所谓。”</p>
+</blockquote>
+<p>关于液体融合这一块，正确的方向应该是 两种可融合的液体触发融合反应后直接变成一种液体，这种液体的视觉还在慢慢的变化，但是逻辑已经一瞬间合并了：</p>
+<p>如：500渊粒 水 + 200渊粒 史莱姆 </p>
+<p>能瞬间融合的有两种液体的属性吸收量</p>
+<p>液体可能的属性：</p>
+<p>活性，腐化，魔力，饱腹，香味</p>
+<h1 id="20260830（整理清楚ai代码架构）"><a href="#20260830（整理清楚ai代码架构）" class="headerlink" title="20260830（整理清楚ai代码架构）"></a>20260830（整理清楚ai代码架构）</h1><ul>
+<li>自动加载<ul>
+<li><strong>伪数据库</strong> CupDB，MaterialDB</li>
+</ul>
+</li>
+<li>主界面<ul>
+<li><strong>逻辑</strong> new 制作过程中的纯逻辑代码（纯逻辑 RefCounted）</li>
+<li><strong>交互</strong> 创建所有ui（玩家交互纯代码生成）</li>
+<li><strong>物理</strong> 选择杯内物理模拟参数（Node2D场景设参数）<ul>
+<li>建立粒子系统（Node2D）</li>
+<li>添加材料时从数据库拿出来的纯数据的一个转换</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>​	</p>
+<p>找一下密度相关物理计算</p>
+<p>关于液面相对高度，当我从上往下加入液体时，这个液面相对高度一定会被干扰，那么它的干扰对整个系统有什么变数</p>
+<p><strong>把 2D 液体系统基本啃明白了</strong></p>
+<ul>
+<li>粒子运动、重力、阻尼、碰撞、空间网格、密度分层。</li>
+<li>解决了粒子速度异常、抛飞判定、液面计算等问题。</li>
+<li>现在已经开始接受“这是游戏里的近似物理”，而不是追求绝对真实。</li>
+</ul>
+<p><strong>基本确定了液体系统的最终方向</strong></p>
+<ul>
+<li>自写粒子物理。</li>
+<li>空间网格优化。</li>
+<li>密度场负责视觉。</li>
+<li>抛飞粒子单独判断并进行额外处理。</li>
+</ul>
+<p><strong>重新整理了材料系统</strong></p>
+<ul>
+<li>材料从数据库思路转向 <strong>Godot Resource</strong>。</li>
+<li>材料拥有属性、标签、产地、密度、固体&#x2F;液体、视觉资源等。</li>
+<li>新鲜度不再是简单的 0~100 数值，而是 <strong>5 个独立阶段</strong>。</li>
+</ul>
+<p><strong>把材料的新鲜度机制想清楚了</strong></p>
+<ul>
+<li>每个阶段拥有自己的一套属性。</li>
+<li>不要求属性持续下降。</li>
+<li>可以在某个阶段直接增加、删除、改变属性。</li>
+<li>不同材料可以拥有完全不同的变质规律。</li>
+</ul>
+<p><strong>开始考虑材料的“变体”系统</strong></p>
+<ul>
+<li>比如普通幽光草 → 完美的幽光草。</li>
+<li>正在思考如何用 Resource 表达这些特殊材料。</li>
+</ul>
+<p><strong>准备正式进入游戏核心系统设计</strong></p>
+<ul>
+<li>客人点单</li>
+<li>材料数据</li>
+<li>饮品制作</li>
+<li>客人评价</li>
+<li>货币</li>
+<li>以及这些系统之间的联动</li>
+</ul>
+<p>当我打开材料背包页面时，不能直接从数据库拿数据，拿出来后要先算一遍时间然后根据时间从data里拿正确的数据？</p>
+<h1 id="20260907（整理清楚关卡构造）"><a href="#20260907（整理清楚关卡构造）" class="headerlink" title="20260907（整理清楚关卡构造）"></a>20260907（整理清楚关卡构造）</h1><p>把关卡的大概构成理清楚了</p>
+<h1 id="20260909（重构敌人场景）"><a href="#20260909（重构敌人场景）" class="headerlink" title="20260909（重构敌人场景）"></a>20260909（重构敌人场景）</h1><p>重构敌人场景，可以通过resource快速开发普通近战敌人</p>
+<p>差一个攻击box</p>
+<p>成功重构普通近战敌人</p>
+<h1 id="20260923（区域选择）"><a href="#20260923（区域选择）" class="headerlink" title="20260923（区域选择）"></a>20260923（区域选择）</h1><p>先不用把区域选择页面的所有细节作为，就把小区域选择按钮的接口写好然后写一下要流通的数据：</p>
+<p>至少要接收一个小区域id（获取区域数据，用以确认窗口信息填充）</p>
+<h1 id="20260924（部分区域材料获取玩法重新设计）"><a href="#20260924（部分区域材料获取玩法重新设计）" class="headerlink" title="20260924（部分区域材料获取玩法重新设计）"></a>20260924（部分区域材料获取玩法重新设计）</h1><p>增加线索，当玩家经历某件事情或得到某种武器什么的时可能会触发区域线索，可以在图鉴中查看，当使用某条区域线索时会改变部分概率</p>
+<p>小区域的各种概率应该有一个常量值，依托这个常量进行该关的运行值计算</p>
+<h1 id="20260927（详情页概率与倍率计算）"><a href="#20260927（详情页概率与倍率计算）" class="headerlink" title="20260927（详情页概率与倍率计算）"></a>20260927（详情页概率与倍率计算）</h1><p>一个区域的各种概率与倍率的计算与显示放在了详情页，下一步将敌人死亡时触发的行为写上，然后写一下材料采集区的代码</p>
+<h1 id="20261004（前往深渊动画完善）"><a href="#20261004（前往深渊动画完善）" class="headerlink" title="20261004（前往深渊动画完善）"></a>20261004（前往深渊动画完善）</h1><p>前往深渊的动画优化了，就差个音效了，不过所有的音效都准备当第一个基础循环跑通了后做</p>
+<h1 id="20261005（游戏时间流逝，音效师）"><a href="#20261005（游戏时间流逝，音效师）" class="headerlink" title="20261005（游戏时间流逝，音效师）"></a>20261005（游戏时间流逝，音效师）</h1><p>成功做了timemanager管理游戏内时间，现在24分钟游戏内一天，也就是一秒钟游戏内一分钟，并且做了持久化存储，数据库的表，正在做音效管理，目前有三种按钮实现方式：button,texturebutton和control的gui_input，前两种可以自动管理，但是control的话就得自己手动调用manager了</p>
+<h1 id="20261008（重构掉落管理器与物品管理器）"><a href="#20261008（重构掉落管理器与物品管理器）" class="headerlink" title="20261008（重构掉落管理器与物品管理器）"></a>20261008（重构掉落管理器与物品管理器）</h1><p>重构掉落管理器与物品管理器，完善区域掉落概率与倍率的传递、计算。</p>
+<p>完善敌人掉落数据结构，支持敌人配置独立的材料掉落表。</p>
+<p>完善材料仓库 <code>playerMaterials</code> 数据结构及材料入库逻辑，支持按材料名、新鲜度、特殊变体进行区分。</p>
+<p>打通“敌人死亡 → 掉落生成 → 玩家拾取 → 材料进入仓库”的完整流程。</p>
+<p>修复敌人死亡状态重复生成掉落的问题，目前材料可以正确进入仓库并正常叠加。</p>
+<h2 id="工作展望"><a href="#工作展望" class="headerlink" title="工作展望"></a>工作展望</h2><p>可以着手制作采集区域的代码了</p>
+<h1 id="20261016（迁移大部分2d粒子模拟系统技术，编写采集物实例资源以及场景）"><a href="#20261016（迁移大部分2d粒子模拟系统技术，编写采集物实例资源以及场景）" class="headerlink" title="20261016（迁移大部分2d粒子模拟系统技术，编写采集物实例资源以及场景）"></a>20261016（迁移大部分2d粒子模拟系统技术，编写采集物实例资源以及场景）</h1><p>ok了，就等今天早上醒来然后写一下gatheringscenes和地图箭头指向，以及完善一下掉落就行了</p>
 
     </div>
 
@@ -415,6 +611,9 @@
                 </a>
             </div>
             <div class="post-nav-item">
+                <a href="/2026/06/01/%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%89%93%E9%99%90%E6%97%B6%E5%BC%80%E5%8F%91%E6%AF%94%E8%B5%9B/" rel="next" title="第一次打限时开发比赛">
+                  第一次打限时开发比赛 <i class="fa fa-angle-right"></i>
+                </a>
             </div>
           </div>
     </footer>
